@@ -1,7 +1,7 @@
 // T07 播放状态机：仅 loop 边界切换（AC-03-5）、错误降级（AC-03-6）、一次性动作播完回待机。
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { FADE_MS, initialPlayerState, reducePlayer } from '../src/lib/player-machine.ts';
+import { FADE_MS, initialPlayerState, reducePlayer } from '../src/features/avatar/player-machine.ts';
 
 const apply = (state, events) => events.reduce(reducePlayer, state);
 

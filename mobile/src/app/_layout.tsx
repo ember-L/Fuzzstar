@@ -3,8 +3,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
-import { routeFromNotificationData } from '../lib/recheck-reminder';
-import { offlineSync } from '../lib/offline-sync';
+import { routeFromNotificationData } from '../features/reminders/recheck-reminder';
+import { offlineSync } from '../core/offline/offline-sync';
 
 if (Platform.OS !== 'web') {
   Notifications.setNotificationHandler({

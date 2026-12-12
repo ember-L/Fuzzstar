@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CHAT_INPUT_MAX, validateChatInput, chatQueueItem, parseChatBody, toCachedMessage, localPendingId, confirmSend } from '../src/lib/chat.ts';
+import { CHAT_INPUT_MAX, validateChatInput, chatQueueItem, parseChatBody, toCachedMessage, localPendingId, confirmSend } from '../src/features/chat/chat.ts';
 
 test('validateChatInput trims and rejects empty', () => {
   assert.deepEqual(validateChatInput('  你好呀  '), { ok: true, value: '你好呀' });

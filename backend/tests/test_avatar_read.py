@@ -9,7 +9,7 @@ from app.core.security import utcnow
 from app.models import Task
 from test_auth_api import AuthAPIFixture
 
-ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right')
+ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'sleep', 'groom', 'look_left', 'look_right')
 
 
 class FakeStorage:

@@ -26,6 +26,7 @@ Run lint and typecheck before declaring any task done.
 ## Navigation & Routing
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
+- Keep route files as thin default exports of screens in `src/features/<feature>/`. Place feature-specific components and logic alongside their screens, common UI and theme in `src/shared/ui/`, and API, offline storage, and task infrastructure in `src/core/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 

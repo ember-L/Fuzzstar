@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.security import utcnow
 from app.models import Base, MediaUpload, Pet, Task, User
 from app.services.tasks import claim_task, enqueue_task, finish_task
+from app.services.action_prompts import prompts as action_prompts
 from app.services.avatars import ACTIONS, generate_avatar
 from app.providers.fake import FakeImageProvider, FakeVideoProvider
 from app import worker
@@ -81,26 +82,27 @@ class GenerateAvatarTests(unittest.TestCase):
             return asyncio.run(generate_avatar(task, media, assets=self.assets,
                                                image_provider=self.image, video_provider=self.video))
 
-    def test_produces_base_and_seven_ready_clips(self):
+    def test_produces_base_and_nine_ready_clips(self):
         result = self.run_generate()
         self.assertTrue(result['usable'])
-        self.assertEqual(result['ready_count'], 7)
+        self.assertEqual(result['ready_count'], 9)
         self.assertEqual(set(result['clips']), set(ACTIONS))
         self.assertTrue(all(clip['status'] == 'ready' for clip in result['clips'].values()))
-        self.assertEqual(len(self.assets.objects), 8)
+        self.assertEqual(len(self.assets.objects), 10)
         self.assertEqual(len(self.image.calls), 1)
-        self.assertEqual(len(self.video.calls), 7)
+        self.assertEqual(len(self.video.calls), 9)
         self.assertEqual(self.assets.reads, [(f'photos/1/{self.media_id}', 'version-1')])
 
     def test_single_clip_failure_does_not_block_others(self):
-        self.video = FakeVideoProvider(fail_actions={'sad'})
+        self.video = FakeVideoProvider(fail_actions={action_prompts()['actions']['sad']})
         result = self.run_generate()
-        self.assertEqual(result['ready_count'], 6)
+        self.assertEqual(result['ready_count'], 8)
         self.assertTrue(result['usable'])
         self.assertEqual(result['clips']['sad']['status'], 'failed')
 
     def test_below_threshold_is_not_usable(self):
-        self.video = FakeVideoProvider(fail_actions={'sad', 'sick', 'crouch'})
+        failed = {action_prompts()['actions'][name] for name in ('idle', 'happy', 'sad', 'sick', 'crouch')}
+        self.video = FakeVideoProvider(fail_actions=failed)
         result = self.run_generate()
         self.assertEqual(result['ready_count'], 4)
         self.assertFalse(result['usable'])

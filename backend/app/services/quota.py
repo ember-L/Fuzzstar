@@ -15,8 +15,8 @@ from sqlalchemy.orm import Session
 
 from app.models import UsageCounter
 
-QUOTA_DEFAULTS = {'screening': 10, 'avatar_gen': 3, 'chat_msg': 50}
-QUOTA_ENV = {'screening': 'QUOTA_SCREENING', 'avatar_gen': 'QUOTA_AVATAR', 'chat_msg': 'QUOTA_CHAT'}
+QUOTA_DEFAULTS = {'screening': 10, 'avatar_gen': 3, 'chat_msg': 50, 'studio_gen': 6}
+QUOTA_ENV = {'screening': 'QUOTA_SCREENING', 'avatar_gen': 'QUOTA_AVATAR', 'chat_msg': 'QUOTA_CHAT', 'studio_gen': 'QUOTA_STUDIO'}
 
 
 class QuotaExceeded(Exception):

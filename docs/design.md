@@ -9,7 +9,7 @@ colors:
   hero-peach: "#FFEDD7"
   bubble-peach: "#FFE2B6"
   burnt-caramel: "#A34400"
-  spark-ember: "#ED7413"
+  spark-ember: "#D9650B"
   canvas-white: "#FFFFFF"
   linen-card: "#FAF8F6"
   cocoa-ink: "#4B2617"
@@ -18,9 +18,9 @@ colors:
   sand-edge: "#D9BFA5"
   sand-edge-strong: "#89552F"
   mist-pill: "#F3EEE9"
-  muted-fawn: "#C6A894"
-  chevron-fawn: "#B59B88"
-  timestamp-fawn: "#A78976"
+  muted-fawn: "#9C7E68"
+  chevron-fawn: "#9C7E68"
+  timestamp-fawn: "#8A6A52"
   disabled-sand: "#E9DED2"
   disabled-clay: "#796B60"
   danger-red: "#B42318"
@@ -215,7 +215,7 @@ components:
 - **蜜水洗 Honey Wash** (#FFF0DF): 次级强调底。次级按钮、说明块、选中 chip、返回按钮底盘、AI 免责声明卡。它是「橘色的余温」。
 - **晨光蜜桃 Hero Peach** (#FFEDD7): 首页 hero 卡底。整块暖光区域只此一处，不与其它暖底同屏堆叠。
 - **对话蜜桃 Bubble Peach** (#FFE2B6): 用户发言气泡底。比 hero 更饱和，因为它在对话里代表「你说的话」，需要被一眼区分。
-- **星火 Spark Ember** (#ED7413): hero 的 ✦ 装饰与极少量点缀。单点使用，不成片。
+- **星火 Spark Ember** (#D9650B): hero 的 ✦ 装饰与极少量点缀。单点使用，不成片。蜜桃底上 3.15:1。
 
 ### Tertiary — 状态色
 
@@ -233,7 +233,7 @@ components:
 - **陶土灰 Clay Gray** (#805535): 次级文字、说明、时间、未选中 Tab。亚麻上 6.06:1。
 - **沙边 Sand Edge** (#D9BFA5) ／ **深沙边 Sand Edge Strong** (#89552F): 描边与分隔线。默认用 hairlineWidth，不用固定 1px。
 - **雾白药丸 Mist Pill** (#F3EEE9): 中性 pill 底，比蜜水更灰一点，用于「没有情绪」的标签。
-- **褪色小鹿 Muted Fawn** (#C6A894) ／ **箭角 Fawn Chevron** (#B59B88) ／ **旧时标 Fawn Timestamp** (#A78976): 装饰性图标、› 箭头、旧时间戳。对比度 2.10–3.24:1，只做提示，不承载信息。
+- **褪色小鹿 Muted Fawn** (#9C7E68) ／ **箭角 Fawn Chevron** (#9C7E68) ／ **旧时标 Fawn Timestamp** (#8A6A52): 装饰性图标、› 箭头、时间戳。2026-11-28 加深后图形达 3.5:1、时间戳文字达 4.9:1（色相不变）；仍优先做提示，关键信息不单独依赖它们。
 - **停用沙 Disabled Sand** (#E9DED2) ／ **停用陶 Disabled Clay** (#796B60): 停用态。禁用文字 3.88:1，属于可接受的低强调。
 
 ### Named Rules
@@ -254,9 +254,9 @@ components:
 
 ### Hierarchy
 
-- **Display** (600, 25/35): hero 问候语与 Card 标题。一屏至多一次。
+- **Display** (600, 25/35): hero 问候语。一屏至多一次。
 - **Headline** (600, 24/32): 页面标题（typography.pageTitle）。「我的」「健康」「初筛结果」等页头。
-- **Title** (600, 20/28): 区块标题（typography.sectionTitle）、健康分数、合计值。
+- **Title** (600, 20/28): 区块标题（typography.sectionTitle）、Card 标题、健康分数、合计值。
 - **Subtitle** (600, 18/26): 强调行、卡内小标题（typography.emphasis）、空态标题。
 - **Body** (400, 16/24): 正文、按钮文字、输入文字。移动端单行不超过约 22 个汉字。
 - **Caption** (400, 14/21): 说明、时间、次级按钮文字、状态 pill 文字。
@@ -369,7 +369,7 @@ components:
 - **Do** 让每个状态同时具备底色、同色系深字与符号：success ✓、warning !、danger !、neutral •。色盲用户靠符号与位置也能读懂。
 - **Do** 把新容器套进既有圆角刻度：h48/r24、卡片 r20、列表行 r16、输入与 chip r12、标记 r8；胶囊取高度一半。
 - **Do** 用 spacing 的 4/8/12/16/20/24/32/40 落位，页面留白优先于塞入内容。
-- **Do** 复用 mobile/src/components/ui/ 里的 Button / Card / EntryRow / StatusPill / TextField / SectionHeader 与 theme.ts 的键；页面不重新发明基础件。
+- **Do** 复用 mobile/src/shared/ui/ 里的 Button / Card / EntryRow / StatusPill / TextField / SectionHeader 与 theme.ts 的键；页面不重新发明基础件。
 - **Do** 用 24px、圆头圆角、描边统一的 icons.ts 图标，Icon 默认色 colors.accent。
 - **Do** 给图标按钮留 ≥44×44 的触控面（返回键 38×38 时补 hitSlop），文字按钮补 hitSlop 8。
 - **Do** 让插画与照片落在亚麻或蜜水底上（hero 卡 #FFEDD7，r22），图片本身不加描边、不加阴影。
@@ -383,5 +383,37 @@ components:
 - **Don’t** 用冷色（蓝、青、医院白）做安抚：焦点蓝 #315CBE 仅限键盘焦点环。
 - **Don’t** 在同一个视口放两个橘色实心按钮，也不要在橘色上再叠一层橘色卡片。
 - **Don’t** 把圆角随手写成 14/18/22/27/32 这类一次性数值；它们存在于旧页面（14×9、18×9、22×3、27×1、32×2），但不是刻度。
-- **Don’t** 依赖 colors.mutedIcon（#C6A894，2.10:1）或 colors.chevron（2.48:1）传递信息——它们只做装饰性提示。
+- **Don’t** 把关键信息单独交给 colors.mutedIcon / colors.chevron（#9C7E68，约 3.5:1）——它们已达图形最低对比，但仍以装饰提示为主。
 - **Don’t** 上线来路不明的图片素材；hero 图 mobile/assets/figma/59f10c90466cfa3aa84c0f88478dccedc8f69565.png 的授权仍未确认（原 `DESIGN_REVIEW.md` 已归档删除，需重新向素材方确认）。
+
+## 变更记录
+
+### 2026-11-28 · 移动端 UI 与视觉布局打磨
+
+一次「打磨而非重设计」的回归规范pass，覆盖四个 Tab、九个详情页与基础件，全部沿用既有「星灯起居室」语言：
+
+- **对比度无障碍微调**：sparkle / mutedIcon / chevron / timestamp 四个画板色加深（色相不变），图形≥3:1、信息文字≥4.5:1；见上方色板与 Don't。
+- **层级收口**：Card 标题 25/35→20/28（Title 档），让一屏只剩 hero 问候语一个 Display；SectionHeader 17→20/28 并补 ≥44 触控面；基础件与详情页普遍补齐行高（≥1.33×字号）。
+- **字号回归刻度**：清除一次性字号（10/13/17/19/21/22/26），落到 11/12/14/15/16/18/20/24/25；详情页按钮文字统一 16/600。
+- **圆角回归刻度**：一次性 14/18/22 等收口到 r16/r20/r24；亚麻卡内的输入框改白底（纸白→亚麻→白输入三层色调），无边框 r16 h56。
+- **红线归位**：#B42318 只留给「立即就医」；录音态、表单错误、删除/移除等非医疗警示改 warning / accent。
+- **一盏灯**：实心橘 chip 改 brandSoft＋1px brand 边；同视口第二个橘色 CTA 降为 secondary（brandSoft/accent）。
+- **状态可读**：时间线/初筛结果/历史的状态由裸色文字改为「底色＋同色深字＋符号（✓/!）」pill。
+- **保留**：详情页遗留 fontWeight 700 按 Weight-Only 规则暂留；零阴影/零渐变/零字距不变；后端锁定的固定文案与红线规则未改。
+- **验证**：`tsc --noEmit` 与 `eslint src` 均通过；390×844 渲染复测确认对比度/行高/触控修复。真机对比度与读屏核查仍未做。
+
+### 2026-12-11 · 首页去重：分身与分享收进独立页
+
+- **问题**：首页同时有「AI 创作 / 动作工作台」入口与底部「分身与分享」的整块上传卡，两者都在讲「传一张宠物照片」，首次进入的读者会以为是两个功能。
+- **做法**：新增 `/creation/[petId]`（分身与分享）页，集中 2.5D 分身预览、照片上传（7 个动作素材）与 GIF 导出；首页删掉顶部 AI 创作卡与底部的两块上传/导出卡，只留一张 `Card`（标题「给{猫名}换张照片」，动作「去看看 →」）通向该页。进阶的 2.5D 短视频在页内以 `EntryRow`（图标 arrowUp，标题「进阶：2.5D 动作视频」）指向 `/studio`。
+- **层级**：首页视觉序改为 问候 → hero（分身舞台）→ 健康卡 → 今日概览 → 快捷操作 → 分身与分享入口 → 健康时间线；一盏灯不变，健康卡仍是唯一实心橘 CTA。
+- **新增件**：`features/creation/CreationScreen.tsx` + `app/creation/[petId].tsx`，复用 `PageHeader` / `EntryRow` / `Screen` / `AvatarStage`（新增可选 `style` 属性以便在页内固定 160×193 舞台，与 234×282 的静态底图同比例，避免裁掉头顶）。无新颜色、无新圆角、无阴影。
+- **验证**：`tsc --noEmit`、`eslint src` 通过；390×844 渲染复测 `/creation/2` 0 overflow，仅剩 38×38 返回键（hitSlop 6，有效触控 50）。
+
+### 2026-12-12 · 没有分身时在首屏提醒
+
+- **问题**：数字分身是产品的核心差异点，但还没做过分身的用户只看到静态底图和一张「换张照片」卡，读不出「这里可以做一个会动的分身」。
+- **做法**：`AvatarStage` 新增可选 `onReadiness` 回调，回传 `unknown / missing / pending / ready` 四态（查询未回来时是 `unknown`，避免已有分身的用户看到提醒闪一下）。首页在 `missing` 时于 hero 下方插入一张蜜色提醒卡「给{猫名}做一个数字分身 · 上传一张正面照片，就能得到 7 个动作的分身，聊天时它会跟着情绪动起来 · 去制作 →」，点击进 `/creation/{petId}`；同时隐藏底部的「分身与分享」入口，避免同一页出现两个相同去向。`ready` 或 `pending` 时提醒消失，底部入口恢复，两处互斥。
+- **一盏灯**：提醒卡不用实心橘（健康卡才是唯一主 CTA）。也不用蜜色：hero 的 `heroBg` 与 `brandSoft` 几乎同色，蜜色卡会和 hero 糊成一整块；更不用亚麻色，那会和下面健康卡叠成两张一样的卡。最终用白底 + 1px `border` 描边，把「这里还是空的」划出来，动作仍用 `accent` 文字；卡片顶部加小标签「还没有数字分身」，把状态说明白。无新颜色、无新圆角、无阴影。
+- **验证**：`tsc --noEmit`、`eslint src` 通过；渲染复测 `missing` 与（接口打桩的）`ready` 两态，提醒与底部入口互斥出现，点「去制作」进 `/creation/2`。
+

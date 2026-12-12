@@ -122,7 +122,9 @@ def _providers_from_env():
     key = os.environ.get('DASHSCOPE_API_KEY', '')
     if not key:
         raise RuntimeError('DASHSCOPE_API_KEY is required for the worker')
-    return DashScopeImageProvider(key), DashScopeVideoProvider(key), DashScopeLLMProvider(key)
+    # 视频模型可配置：默认沿用 turbo，部署时用 WAN_MODEL 指向工作台同款 Wan 3.0。
+    video_model = os.environ.get('WAN_MODEL', '').strip() or 'wanx2.1-i2v-turbo'
+    return DashScopeImageProvider(key), DashScopeVideoProvider(key, model=video_model), DashScopeLLMProvider(key)
 
 
 async def startup(ctx):

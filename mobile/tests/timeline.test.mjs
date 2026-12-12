@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { screeningTimeline, mergeTimeline, groupByLocalDay, formatClock } from '../src/lib/timeline.ts';
+import { screeningTimeline, mergeTimeline, groupByLocalDay, formatClock } from '../src/features/health/timeline.ts';
 
 const NOW = new Date(2026, 10, 19, 13, 0, 0);
 const iso = (y, mo, d, h, mi) => new Date(y, mo - 1, d, h, mi).toISOString();

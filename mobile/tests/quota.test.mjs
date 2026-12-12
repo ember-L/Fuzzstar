@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { QUOTA_EXHAUSTED_HINT, QUOTA_LABELS, canUse, quotaEntries } from '../src/lib/quota.ts';
+import { QUOTA_EXHAUSTED_HINT, QUOTA_LABELS, canUse, quotaEntries } from '../src/features/account/quota.ts';
 
 const snapshot = { day: '2026-11-20', metrics: {
   screening: { used: 10, limit: 10 }, avatar_gen: { used: 1, limit: 3 }, chat_msg: { used: 0, limit: 50 },

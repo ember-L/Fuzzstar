@@ -1,7 +1,7 @@
 // T07 动作候选解析：个人片→占位片→静态（F03-6），缓存键按内容版本。
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { candidateFor } from '../src/lib/avatar.ts';
+import { candidateFor } from '../src/features/avatar/avatar.ts';
 
 const manifest = { version: 'v1', body_type: 'chubby', clips: { idle: 'https://api/ph/v1/chubby/idle.mp4', happy: 'https://api/ph/v1/chubby/happy.mp4' } };
 const avatar = {

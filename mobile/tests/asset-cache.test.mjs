@@ -1,7 +1,7 @@
 // T07 文件缓存 LRU（ARCH assets.ts，默认 200MB）。注入 IO，Node 可测。
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DEFAULT_MAX_BYTES, planEvictions, createAssetCache } from '../src/lib/asset-cache.ts';
+import { DEFAULT_MAX_BYTES, planEvictions, createAssetCache } from '../src/features/avatar/asset-cache.ts';
 
 const entry = (key, bytes, lastUsed) => ({ key, path: '/cache/' + key, bytes, lastUsed });
 

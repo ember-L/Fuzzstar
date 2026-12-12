@@ -1,20 +1,11 @@
 import asyncio
 
+from app.services.action_prompts import ACTIONS, prompts as action_prompts
 from app.services.media import PhotoStorage
 from app.models import MediaUpload, Task
 
-ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right')
 MIN_READY = 5
 BASE_PROMPT = '将这张猫照片转为绒星风格的卡通分身底图，保持毛色与体态特征，纯色背景，正面全身。'
-ACTION_PROMPTS = {
-    'idle': 'idle 待机：轻微呼吸起伏与眨眼，循环自然。',
-    'happy': 'happy 开心：摇尾蹭头，轻快小跳。',
-    'sad': 'sad 难过：低头垂耳，缓慢蜷缩。',
-    'sick': 'sick 不适：精神萎靡，趴卧少动。',
-    'crouch': 'crouch 蹲伏：压低身体蓄势，警觉张望。',
-    'look_left': 'look_left 左看：头部转向左侧再回正。',
-    'look_right': 'look_right 右看：头部转向右侧再回正。',
-}
 
 
 class S3Assets:
@@ -62,10 +53,12 @@ async def generate_avatar(task: Task, media: MediaUpload, *, assets, image_provi
     base_version = await assets.write(base_key, base.data, base.content_type)
     base_url = await assets.presign_url(base_key, base_version)
     clips = {}
+    prompts = action_prompts()
     for action in ACTIONS:
         key = f'avatars/{task.pet_id}/{task.id}/{action}.mp4'
         try:
-            clip = await video_provider.image_to_video(base.data, ACTION_PROMPTS[action], image_url=base_url)
+            clip = await video_provider.image_to_video(base.data, prompts['actions'][action],
+                                                      image_url=base_url, negative_prompt=prompts['negative'])
             version = await assets.write(key, clip.data, clip.content_type)
             clips[action] = {'status': 'ready', 'key': key, 'version_id': version}
         except Exception:

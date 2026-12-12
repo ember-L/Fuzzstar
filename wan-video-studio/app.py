@@ -1,10 +1,12 @@
 import base64
 import hmac
 import io
+import json
 import os
 import re
 import secrets
 import time
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
@@ -20,21 +22,13 @@ DURATION = 3
 MAX_IMAGE = 10 * 1024 * 1024
 FORMATS = {'JPEG': 'image/jpeg', 'PNG': 'image/png', 'WEBP': 'image/webp', 'BMP': 'image/bmp'}
 CREAM = (254, 236, 212)  # 用户指定底色 #FEECD4，与预览舞台一致；透明图自动铺底后再作为首帧
-ACTIONS = {
-    'idle': ('待机', '自然慢眨一下', '保持原姿势和视线。若首帧睁眼，只缓慢眨眼一次；若本来闭眼，只表现轻微呼吸。'),
-    'happy': ('开心', '轻快抬头', '轻快地将下巴抬高一点，像看到了熟悉的人。嘴巴自然闭合，身体不移动。'),
-    'sad': ('低落', '轻轻垂下视线', '只将目光慢慢垂向前方地面，头部和身体保持原位，不流泪。'),
-    'sick': ('不适', '安静地半眯眼', '眼睑缓缓垂下一点，像安静休息。保持姿势，不表现伤口、喘气或抽搐。'),
-    'crouch': ('伏卧', '胸口轻轻放低', '若可见躯干和前爪，沿原姿势轻屈前肢，让胸口下沉一次；若已伏卧或画面是特写，只轻轻降低头部，不补画画外身体。'),
-    'look_left': ('左看', '朝画面左侧看一眼', '目光与头部一起轻转向画面左侧（观众的左手边），幅度很小，身体不转动。'),
-    'look_right': ('右看', '朝画面右侧看一眼', '目光与头部一起轻转向画面右侧（观众的右手边），幅度很小，身体不转动。'),
-}
-IDENTITY = (
-    '以上传图为首帧，保持同一只宠物的物种、毛色、花纹、眼睛颜色及耳形。'
-    '整体为卡通 2.5D 画风：圆润简化的形体、干净平涂与 2 层柔和分层阴影、成组蓬松绒毛块（不出现写实毛发丝），背景保持纯色 #FEECD4。'
-    '保持首帧的构图、背景和主体位置，固定机位，不重构画外部位。开头短暂停住，中间只做一次小动作，结尾自然停稳。'
-)
-NEGATIVE = '换宠物，毛色或花纹漂移，五官变形，四肢增生，夸张拟人表情，写实毛发，塑料质感，粗黑描边，硬光，背景跳变，镜头移动或变焦，切镜头，画面闪烁。'
+# 九条动作提示词的真源是仓库根 shared/action-prompts.json：后端批量生成与工作台共用一份。
+_PROMPTS_FILE = Path(__file__).resolve().parents[1] / 'shared' / 'action-prompts.json'
+_PROMPTS = json.loads(_PROMPTS_FILE.read_text(encoding='utf-8'))
+ACTIONS = {name: (entry['label'], entry['motion'], entry['prompt'])
+           for name, entry in _PROMPTS['actions'].items()}
+IDENTITY = _PROMPTS['identity']
+NEGATIVE = _PROMPTS['negative']
 # 生图提示词：与工作台页面共用；以上传照片为参考图做图生图。
 PORTRAIT_REFERENCE = (
     '以上传图同一只宠物为原型，保留它的物种、毛色、花纹、耳形、眼睛颜色与体型比例，重绘成一张完整的全身角色立绘：'
@@ -222,7 +216,7 @@ def create_app(state_dir=None):
             'model': model,
             'input': {'prompt': IDENTITY + ACTIONS[action][2], 'negative_prompt': NEGATIVE,
                       'media': [{'type': 'first_frame', 'url': f'data:{mime};base64,' + base64.b64encode(photo).decode('ascii')}]},
-            'parameters': {'resolution': '720P', 'duration': DURATION, 'prompt_extend': False, 'watermark': True},
+            'parameters': {'resolution': '480P', 'duration': DURATION, 'prompt_extend': False, 'watermark': True},
         })
         task_id = safe_label(result.get('task_id'))
         if not task_id:

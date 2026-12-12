@@ -74,8 +74,12 @@ def verify_email(session: Session, token: str, now: datetime) -> None:
 def login_email(session: Session, email: str, password: str) -> User:
     try:
         email = normalize_email(email)
-    except ValueError as exc:
-        raise InvalidCredentials() from exc
+    except ValueError:
+        # Registered identifiers are always normalised e-mail addresses, so a
+        # non-address can only match a locally seeded demo login such as `test`.
+        email = email.strip().lower()
+        if not email or len(email) > 128:
+            raise InvalidCredentials()
     credential = session.scalar(select(UserCredential).where(UserCredential.type == 'email', UserCredential.identifier == email))
     if credential is None or credential.secret_hash is None:
         raise InvalidCredentials()

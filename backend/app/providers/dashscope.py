@@ -6,6 +6,7 @@ image URL; the fake providers cover the local pipeline until then.
 import asyncio
 import base64
 import json
+from typing import Optional
 
 import httpx
 
@@ -116,11 +117,16 @@ class DashScopeVideoProvider:
         self.poll_seconds = poll_seconds
         self.max_wait_seconds = max_wait_seconds
 
-    async def image_to_video(self, image: bytes, prompt: str, *, image_url=None) -> GeneratedAsset:
+    async def image_to_video(self, image: bytes, prompt: str, *, image_url=None,
+                             negative_prompt: Optional[str] = None) -> GeneratedAsset:
         if not image_url:
             raise DashScopeError('i2v requires a reachable image URL')
-        payload = {'model': self.model, 'input': {'img_url': image_url, 'prompt': prompt},
-                   'parameters': {'resolution': '720P', 'duration': 5, 'prompt_extend': True}}
+        # 与 wan-video-studio 对齐：3 秒、480P、关闭 prompt 扩写、保留 AI 标识（合规项）。
+        source = {'img_url': image_url, 'prompt': prompt}
+        if negative_prompt:
+            source['negative_prompt'] = negative_prompt
+        payload = {'model': self.model, 'input': source,
+                   'parameters': {'resolution': '480P', 'duration': 3, 'prompt_extend': False, 'watermark': True}}
         headers = {'Authorization': f'Bearer {self.api_key}', 'X-DashScope-Async': 'enable'}
         async with httpx.AsyncClient(timeout=self.timeout) as client:
             created = await client.post(f'{DASHSCOPE_BASE}/services/aigc/video-generation/video-synthesis',

@@ -104,7 +104,7 @@ class E2ESmokeTests(unittest.IsolatedAsyncioTestCase):
                 self.assertGreater(len(clip.content), 0)
                 action_map = await client.get('/api/v1/config/action-map', headers=headers)
                 action_map.raise_for_status()
-                self.assertEqual(action_map.json()['version'], 'am-2026-11-18')
+                self.assertEqual(action_map.json()['version'], 'am-2026-12-12')
                 pending_view = await client.get(f'/api/v1/pets/{pet_id}/avatar', headers=headers)
                 pending_view.raise_for_status()
                 self.assertEqual(pending_view.json()['task_id'], task_id)

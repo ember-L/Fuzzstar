@@ -29,7 +29,7 @@ class QuotaLogicTests(unittest.TestCase):
         self.now = utcnow()
 
     def test_limits_defaults_and_env_hot_adjust(self):
-        self.assertEqual(quota_limits({}), {'screening': 10, 'avatar_gen': 3, 'chat_msg': 50})
+        self.assertEqual(quota_limits({}), {'screening': 10, 'avatar_gen': 3, 'chat_msg': 50, 'studio_gen': 6})
         self.assertEqual(quota_limits({'QUOTA_SCREENING': '2'})['screening'], 2)
         self.assertEqual(quota_limits({'QUOTA_SCREENING': 'abc'})['screening'], 10)
         self.assertEqual(quota_limits({'QUOTA_SCREENING': '0'})['screening'], 10)
@@ -114,7 +114,8 @@ class QuotaAPITests(QuotaFixture, unittest.TestCase):
         data = self.quota()
         self.assertEqual(data['metrics'], {'screening': {'used': 0, 'limit': 10},
                                            'avatar_gen': {'used': 0, 'limit': 3},
-                                           'chat_msg': {'used': 0, 'limit': 50}})
+                                           'chat_msg': {'used': 0, 'limit': 50},
+                                           'studio_gen': {'used': 0, 'limit': 6}})
 
     def test_screening_11th_429_redline_exempt_and_counter_exact(self):
         for _ in range(10):

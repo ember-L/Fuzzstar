@@ -20,9 +20,22 @@
 | `PLACEHOLDER_DIR` | 占位片库，默认 `backend/assets/placeholders` |
 | `QUOTA_SCREENING`／`QUOTA_AVATAR`／`QUOTA_CHAT` | 每日配额热调（>0），默认 10/3/50；UTC 自然日 |
 | `GIF_WATERMARK_FONT` | GIF 水印字体路径；缺省自动探测 PingFang/Noto CJK |
+| `SEED_HOME_DEMO` | 默认开；本地启动时写入演示账号 `test`/`test123`、宠物小花与一条首页 2.5D 视频。置 0/false 关闭；pytest 始终跳过 |
+| `SEED_HOME_DEMO_VIDEO` | 覆盖演示视频路径（相对仓库根目录），默认 `docs/assets/home-demo-idle.mp4`；内容变化会按 sha256 重传并换版本 |
 
 测试专用（勿用于业务库）：`MEDIA_S3_SMOKE=1`、`REDIS_TEST_URL`、`E2E_SMOKE=1`、`TASK_TEST_DATABASE_URL`。
 移动端：`EXPO_PUBLIC_API_URL`（发布版只接受 HTTPS）。
+
+### 本地媒体存储（开发）
+
+`MEDIA_S3_*` 四项全空时，`POST /api/v1/media/presign` 返回 `503 MEDIA_UNAVAILABLE`「照片存储暂不可用」，分身照片、初筛照片、语音与 GIF 导出会一起失效。本地可起一个 S3 兼容服务：
+
+```sh
+pip install 'moto[server]'   # 一次性
+cd backend && ./scripts/dev_storage.sh
+```
+
+脚本幂等：9000 端口已有服务时只补建桶与版本控制校验，并回读 `versioning: Enabled`。moto 是内存态，进程退出后桶与对象全部丢失，重启后端前重跑脚本即可。接入生产时 `MEDIA_S3_*` 必须指向真实 MinIO/OSS，`http` 与非 443 端口仅对 `127.0.0.1`/`localhost` 放行。
 
 ## 2. 结构化日志与脱敏政策
 

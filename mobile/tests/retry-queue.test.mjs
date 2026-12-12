@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { classifyFailure, dietQueueItem, drainQueue, generateKey, parseDietBody } from '../src/lib/retry-queue.ts';
+import { classifyFailure, dietQueueItem, drainQueue, generateKey, parseDietBody } from '../src/core/offline/retry-queue.ts';
 
 function memoryStore(seed = []) {
   let nextId = 1;

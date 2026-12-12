@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { stateLabel, scoreDisplay, totalEffective, formatDateTime, isUrgent } from '../src/lib/health.ts';
+import { stateLabel, scoreDisplay, totalEffective, formatDateTime, isUrgent } from '../src/features/health/health.ts';
 
 test('state labels follow FRD tiers', () => {
   assert.equal(stateLabel('normal'), '正常');

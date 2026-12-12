@@ -1,4 +1,4 @@
-"""占位片库：3 体型 × 7 动作，版本化 manifest（FRD F03-4 / ARCHITECTURE 分身资产管线）。
+"""占位片库：3 体型 × 9 动作，版本化 manifest（FRD F03-4 / ARCHITECTURE 分身资产管线）。
 
 艺术为程序化临时占位（软圆猫咪剪影，暖橙基调），无第三方版权素材；
 正式授权素材到位后按新版本整库替换（T19）。所有动作均为相位整数倍周期运动，
@@ -17,8 +17,8 @@ from typing import Optional
 from PIL import Image, ImageDraw
 
 BODY_TYPES = ('slim', 'standard', 'chubby')
-ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right')
-DEFAULT_VERSION = 'v1'
+ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'sleep', 'groom', 'look_left', 'look_right')
+DEFAULT_VERSION = 'v2'
 
 BG = (255, 247, 236)
 SHADOW = (240, 224, 202)
@@ -58,7 +58,7 @@ def render_frame(body_type: str, action: str, phase: float, *, width: int, heigh
     cx = W / 2
     ground = H * 0.90
 
-    dx = dy = head_dx = head_dy = tail = ear_drop = 0.0
+    dx = dy = head_dx = head_dy = tail = ear_drop = tongue = 0.0
     squash = 1.0
     eyes = 'open'
     if action == 'idle':
@@ -75,6 +75,18 @@ def render_frame(body_type: str, action: str, phase: float, *, width: int, heigh
         eyes = 'half'
     elif action == 'crouch':
         squash = 0.82 + 0.02 * s
+    elif action == 'sleep':
+        # 闭眼、头略低，胸腹随呼吸缓慢起伏；首尾相位对齐，循环无跳帧
+        eyes = 'closed'
+        squash = 1 + 0.03 * s
+        head_dy = 0.02 * H * (1 - c) / 2
+        ear_drop = 0.12
+    elif action == 'groom':
+        # 低头舔前爪/胸口两下：头下探、舌尖随相位探出收回
+        head_dy = 0.07 * H * (1 - c) / 2
+        head_dx = 0.015 * W * s
+        ear_drop = 0.10 * (1 - c) / 2
+        tongue = max(0.0, s)
     elif action == 'look_left':
         head_dx = -0.07 * W * max(0.0, s)
     elif action == 'look_right':
@@ -108,6 +120,9 @@ def render_frame(body_type: str, action: str, phase: float, *, width: int, heigh
         ex = head_cx + side * head_r * 0.42 + head_dx * 0.15
         if eyes == 'half':
             d.line([ex - head_r * 0.16, eye_y, ex + head_r * 0.16, eye_y], fill=LINE, width=max(2, int(H * 0.008)))
+        elif eyes == 'closed':
+            d.arc([ex - head_r * 0.17, eye_y - head_r * 0.12, ex + head_r * 0.17, eye_y + head_r * 0.12],
+                  start=15, end=165, fill=LINE, width=max(2, int(H * 0.008)))
         else:
             r = head_r * 0.11
             d.ellipse([ex - r, eye_y - r, ex + r, eye_y + r], fill=LINE)
@@ -116,6 +131,10 @@ def render_frame(body_type: str, action: str, phase: float, *, width: int, heigh
     d.polygon([(head_cx - head_r * 0.10, ny), (head_cx + head_r * 0.10, ny), (head_cx, ny + head_r * 0.12)], fill=LINE)
     d.arc([head_cx - head_r * 0.22, ny, head_cx, ny + head_r * 0.28], start=0, end=120, fill=LINE, width=max(1, int(H * 0.005)))
     d.arc([head_cx, ny, head_cx + head_r * 0.22, ny + head_r * 0.28], start=60, end=180, fill=LINE, width=max(1, int(H * 0.005)))
+    if tongue > 0.02:
+        tip = ny + head_r * (0.16 + 0.12 * tongue)
+        d.ellipse([head_cx - head_r * 0.07, tip, head_cx + head_r * 0.07, tip + head_r * 0.16],
+                  fill=(240, 128, 120))
     if supersample > 1:
         img = img.resize((width, height), Image.LANCZOS)
     return img
@@ -153,7 +172,7 @@ def build_library(root: Path, *, version: str = DEFAULT_VERSION, width: int = 12
             clips[body_type][action] = {'file': rel, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
     manifest = {
         'version': version,
-        'art': 'programmatic-placeholder-v1',
+        'art': 'programmatic-placeholder-v2',
         'spec': {'width': width, 'height': height, 'fps': fps, 'duration_s': duration,
                  'codec': 'h264', 'audio': False, 'loop_aligned': True},
         'body_types': list(BODY_TYPES),

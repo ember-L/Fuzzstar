@@ -36,9 +36,9 @@ class StudioTest(unittest.TestCase):
         Image.new(mode, size).save(image, 'PNG')
         return image.getvalue()
 
-    def test_seven_actions_are_rendered(self):
+    def test_all_actions_are_rendered(self):
         html = self.client.get('/').get_data(as_text=True)
-        for action in ['idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right']:
+        for action in ['idle', 'happy', 'sad', 'sick', 'sleep', 'groom', 'crouch', 'look_left', 'look_right']:
             self.assertIn(f'value="{action}"', html)
         self.assertIn('Wan 3.0', html)
         self.assertIn('3 秒', html)
@@ -78,7 +78,7 @@ class StudioTest(unittest.TestCase):
         self.assertIn('2.5D', payload['input']['prompt'])
         self.assertIn('画面左侧', payload['input']['prompt'])
         self.assertEqual(payload['parameters']['duration'], 3)
-        self.assertEqual(payload['parameters']['resolution'], '720P')
+        self.assertEqual(payload['parameters']['resolution'], '480P')
         path = '/api/jobs/' + result.json['token']
         self.assertEqual(self.client.get(path).json, {'status': 'RUNNING'})
         done = self.client.get(path).json

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ACTION_LABELS, GIF_ACTIONS, GIF_SHARE_HINT, gifFileName, parseGifTask } from '../src/lib/gif-export.ts';
+import { ACTION_LABELS, GIF_ACTIONS, GIF_SHARE_HINT, gifFileName, parseGifTask } from '../src/features/avatar/gif-export.ts';
 
 test('gif actions cover the seven avatar actions with labels', () => {
   assert.deepEqual(GIF_ACTIONS, ['idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right']);

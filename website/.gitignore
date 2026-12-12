@@ -1,0 +1,5 @@
+.taste-skill/
+!.taste-skill/waivers.json
+shots/
+node_modules/
+dist/

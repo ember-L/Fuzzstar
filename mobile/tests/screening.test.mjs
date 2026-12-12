@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DISCLAIMER, STATE_LABELS, buildPayload, emptyForm, mediaLimitError, missingFields, stateTone } from '../src/lib/screening.ts';
+import { DISCLAIMER, STATE_LABELS, buildPayload, emptyForm, mediaLimitError, missingFields, stateTone } from '../src/features/health/screening.ts';
 
 const config = {
   version: 'sx-2026-11-19',

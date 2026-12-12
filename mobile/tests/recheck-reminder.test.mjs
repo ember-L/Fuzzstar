@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { RECHECK_DELAY_MS, buildRecheckReminder, recheckPrefix, isRecheckIdentifier, shouldSchedule, routeFromNotificationData } from '../src/lib/recheck-reminder.ts';
+import { RECHECK_DELAY_MS, buildRecheckReminder, recheckPrefix, isRecheckIdentifier, shouldSchedule, routeFromNotificationData } from '../src/features/reminders/recheck-reminder.ts';
 
 const RECORD = { screening_id: 12, pet_id: 3, state: 'observe', created_at: '2026-11-19T01:00:00' };
 

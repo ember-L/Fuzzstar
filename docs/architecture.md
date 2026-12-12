@@ -109,25 +109,22 @@ backend/
 ## 📱 前端结构
 
 ```text
-app/                      # Expo Router
-  (auth)/login.tsx register.tsx bind.tsx
-  (tabs)/index.tsx        # 首页:分身+状态卡+健康分+概览
-  (tabs)/screen.tsx       # 初筛入口与历史
-  (tabs)/chat.tsx         # 聊天窗口
-  (tabs)/profile.tsx      # 账号/配额/合规/注销
-  pets/[id]/edit.tsx diet.tsx history.tsx feeding.tsx
-  screening/[id]/result.tsx
-components/
-  avatar/AvatarPlayer.tsx # MP4 循环播放+动作状态机+回退链
-  screening/... chat/... diet/...
-stores/                   # Zustand:session pets health chat quota
-lib/
-  api.ts                  # fetch 封装+JWT 刷新+错误 envelope
-  poller.ts               # 任务轮询 hook(2s/超时兜底)
-  db.ts                   # expo-sqlite:asset_index chat_cache retry_queue kv_meta
-  assets.ts               # 文件缓存 LRU(默认 200MB)
-  notifications.ts        # notifee 复查/喂养提醒
+mobile/
+  src/
+    app/                 # Expo Router：路由入口与导航布局
+    features/            # 按业务归档页面、专用组件及逻辑
+      home/ avatar/ chat/ account/ pets/
+      health/ diet/ weight/ reminders/ studio/
+    core/
+      api/               # HTTP 客户端、会话与媒体上传
+      offline/           # SQLite / Web 存储、消息缓存与补发队列
+      tasks/             # 异步任务轮询
+    shared/ui/           # 通用组件、图标与主题
+  assets/                # 图片等静态资源
+  tests/                 # Node 单元测试
 ```
+
+新增页面时把实现放在所属的 `features/` 目录，再从 `app/` 对应的路径导出页面。`_layout.tsx` 负责导航与全局生命周期。业务专用组件留在功能目录，跨功能复用的界面组件和设计变量放在 `shared/ui/`。通知权限和调度由 `features/reminders/notifications.ts` 通过 `expo-notifications` 处理。
 
 | 本地 SQLite 表 | 内容 | 说明 |
 | --- | --- | --- |
@@ -136,7 +133,7 @@ lib/
 | retry_queue | 待发送请求(method、path、body、attempts) | 浅离线:饮食/聊天发送失败入队重试 |
 | kv_meta | 配置版本、占位 manifest 版本、LRU 统计 | 小键值 |
 
-导航与动作播放:`AvatarPlayer` 订阅 health store 与 chat store,按 `product/FRD.md` 附录 C 映射表选 action;映射表来自 `GET /config/action-map`,本地缓存版本号比对更新。
+首页把健康状态和聊天情绪事件传给 `features/avatar/` 的播放器。动作映射来自 `GET /config/action-map`，客户端通过比对版本更新缓存。
 
 ## ⚙️ 异步任务与轮询契约
 
@@ -233,7 +230,7 @@ flowchart LR
     placeholder -->|无占位| static[⚠️ 静态底图+呼吸缩放]
 ```
 
-- 动作片规格:≤5s、720p、H.264、无声、首尾帧对齐;命名 `{pet_id}/{action}.mp4`。
+- 动作片规格:≤5s、480p、H.264、无声、首尾帧对齐;命名 `{pet_id}/{action}.mp4`。
 - 占位片库:`scripts/build_placeholder_library.py` 一次性生成 3 体型×7 动作,manifest 版本化下发;兼作冷启动与永久兜底。
 - 替换时机:仅待机态触发替换,淡入淡出 300ms,避免动作中途穿帮。
 - 分享导出:`gif_export` 任务将指定 action 的 MP4 转码 GIF(仅导出用,运行时不播 GIF)。

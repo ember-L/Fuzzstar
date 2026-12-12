@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseAmount, BACKDATE_OPTIONS, fedAtFor, dietTimeline, localDate, tzOffsetMinutes, shiftDay, FOOD_LABELS } from '../src/lib/diet.ts';
+import { parseAmount, BACKDATE_OPTIONS, fedAtFor, dietTimeline, localDate, tzOffsetMinutes, shiftDay, FOOD_LABELS } from '../src/features/diet/diet.ts';
 
 test('parseAmount accepts positive grams up to 2000 with one decimal', () => {
   assert.deepEqual(parseAmount('50'), { ok: true, value: 50 });

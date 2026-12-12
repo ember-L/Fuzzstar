@@ -10,7 +10,7 @@ from pathlib import Path
 from app.services import placeholders
 
 BODY_TYPES = ('slim', 'standard', 'chubby')
-ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right')
+ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'sleep', 'groom', 'look_left', 'look_right')
 
 
 def probe(path: Path) -> dict:
@@ -31,7 +31,7 @@ class BuildLibraryTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_manifest_covers_three_body_types_times_seven_actions(self):
+    def test_manifest_covers_three_body_types_times_nine_actions(self):
         self.assertEqual(self.manifest['version'], 'vtest')
         self.assertEqual(tuple(self.manifest['body_types']), BODY_TYPES)
         self.assertEqual(tuple(self.manifest['actions']), ACTIONS)

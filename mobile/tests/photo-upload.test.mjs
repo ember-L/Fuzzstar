@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { uploadPhoto } from '../src/lib/photo-upload.ts';
+import { uploadPhoto } from '../src/core/api/photo-upload.ts';
 
 const photo = new Blob(['fixture'], { type: 'image/png' });
 const mediaId = 'a'.repeat(32);
@@ -65,7 +65,7 @@ test('storage success without a matching verified response is not reported as su
   async () => new Response(null, { status: 204 }), signal()), /未确认/);
 });
 test('audio recordings upload with kind audio and the recording content type', async () => {
-  const { uploadMedia } = await import('../src/lib/photo-upload.ts');
+  const { uploadMedia } = await import('../src/core/api/photo-upload.ts');
   const recording = new Blob(['audio-bytes'], { type: 'audio/mp4' });
   const calls = [];
   const result = await uploadMedia(2, recording, 'audio', async (path, init) => {
@@ -81,7 +81,7 @@ test('audio recordings upload with kind audio and the recording content type', a
 });
 
 test('unsupported or oversized audio never reaches presign', async () => {
-  const { uploadMedia } = await import('../src/lib/photo-upload.ts');
+  const { uploadMedia } = await import('../src/core/api/photo-upload.ts');
   for (const file of [new Blob(['x'], { type: 'audio/ogg' }), { type: 'audio/mp4', size: 10 * 1024 * 1024 + 1 }]) {
     await assert.rejects(uploadMedia(2, file, 'audio', assert.fail, assert.fail, signal()), /10 MiB/);
   }

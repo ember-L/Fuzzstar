@@ -172,7 +172,11 @@ def valid_audio(data: bytes, content_type: str) -> bool:
 def valid_photo(data: bytes, content_type: str) -> bool:
     try:
         with Image.open(io.BytesIO(data), formats=[FORMATS[content_type]]) as image:
-            if image.width * image.height > MAX_PHOTO_PIXELS or getattr(image, 'n_frames', 1) != 1:
+            # iPhone 相册里的 JPEG 常是 MPO（主图 + 景深/增益图），首帧才是照片本身，
+            # 多帧不代表动图，按单张静态照片接收。其余多帧格式（APNG/HEIF 序列）仍然拒绝。
+            multi_frame_ok = image.format == 'MPO'
+            frames = getattr(image, 'n_frames', 1)
+            if image.width * image.height > MAX_PHOTO_PIXELS or (frames != 1 and not multi_frame_ok):
                 return False
             if content_type == 'image/heic' and image.custom_mimetype != content_type:
                 return False

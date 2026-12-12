@@ -19,7 +19,7 @@ from app.models import Base, UsageCounter, User
 from app.services.quota import quota_gate
 
 BACKEND = Path(__file__).resolve().parents[1]
-MOBILE = BACKEND.parent / 'mobile' / 'src' / 'lib'
+MOBILE = BACKEND.parent / 'mobile' / 'src' / 'features'
 
 DISCLAIMER = 'AI 结果仅供日常健康管理参考,不替代专业兽医诊断'
 REDLINE_TITLE = '建议立即就医'
@@ -88,15 +88,15 @@ class CopyAuditTests(unittest.TestCase):
         self.assertIn('急诊', urgent['text'])
 
     def test_mobile_product_copy_locked(self):
-        self.assertEqual(mobile_constant('account.ts', 'DELETION_NOTICE'),
-                         '注销后账号将被冻结、无法登录；15 天内数据保留但不可访问，到期后所有数据（含云端照片与视频）将被物理清除，无法恢复。')
-        self.assertEqual(mobile_constant('account.ts', 'DELETION_CONFIRM_LABEL'), '我已了解，确认注销')
-        self.assertEqual(mobile_constant('account.ts', 'TRAINING_NOTICE'),
+        self.assertEqual(mobile_constant('account/account.ts', 'DELETION_NOTICE'),
+                         '注销后账号将被冻结、无法登录。满 15 天后，清理任务会物理清除主服务的账号资料、业务记录及纳入清理的云端媒体，完成后无法恢复。动作工作台生成文件和已导出的副本不随账号注销清理。')
+        self.assertEqual(mobile_constant('account/account.ts', 'DELETION_CONFIRM_LABEL'), '我已了解，确认注销')
+        self.assertEqual(mobile_constant('account/account.ts', 'TRAINING_NOTICE'),
                          '是否允许绒星将你的匿名使用数据用于模型训练？默认不允许；拒绝不影响任何功能，你可以随时更改。')
-        self.assertEqual(mobile_constant('quota.ts', 'QUOTA_EXHAUSTED_HINT'), '今日次数已用完，明日再试')
-        self.assertEqual(mobile_constant('gif-export.ts', 'GIF_SHARE_HINT'),
+        self.assertEqual(mobile_constant('account/quota.ts', 'QUOTA_EXHAUSTED_HINT'), '今日次数已用完，明日再试')
+        self.assertEqual(mobile_constant('avatar/gif-export.ts', 'GIF_SHARE_HINT'),
                          'GIF 已添加「绒星 · AI 参考」水印，仅通过系统分享面板发送，不会上传第三方。')
-        self.assertEqual(mobile_constant('weight.ts', 'SCREENING_SUGGESTION'), '建议做一次健康初筛')
+        self.assertEqual(mobile_constant('weight/weight.ts', 'SCREENING_SUGGESTION'), '建议做一次健康初筛')
 
 
 if __name__ == '__main__':

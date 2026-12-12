@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createSessionClient } from '../src/lib/session.ts';
+import { createSessionClient } from '../src/core/api/session.ts';
 
 test('concurrent expired requests rotate once and persist the new refresh token', async () => {
   let saved = 'old';
@@ -39,4 +39,22 @@ test('an expired access token is retried, then a revoked refresh clears storage'
   replay = true;
   await assert.rejects(session.authorized('/me'), { status: 401 });
   assert.equal(saved, null);
+});
+
+test('authenticated media requests return the response without parsing it as JSON', async () => {
+  const body = new Uint8Array([1, 2, 3]);
+  const session = createSessionClient(async (path, init) => {
+    if (path === '/auth/refresh') return Response.json({ access_token: 'access', refresh_token: 'new' });
+    assert.equal(path, '/studio/asset');
+    assert.equal(init.headers.Authorization, 'Bearer access');
+    assert.equal(init.method, 'POST');
+    if (init.body === 'missing') {
+      return Response.json({ code: 'STUDIO_NOT_FOUND', message: '找不到作品' }, { status: 404 });
+    }
+    return new Response(body, { headers: { 'Content-Type': 'video/mp4' } });
+  }, { read: async () => 'saved', write: async () => {} });
+  const response = await session.authorizedResponse('/studio/asset', { method: 'POST', body: '{}' });
+  assert.deepEqual(new Uint8Array(await response.arrayBuffer()), body);
+  await assert.rejects(session.authorizedResponse('/studio/asset', { method: 'POST', body: 'missing' }),
+    { status: 404, code: 'STUDIO_NOT_FOUND' });
 });

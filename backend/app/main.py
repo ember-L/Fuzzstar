@@ -5,6 +5,10 @@
 bare health-check instance used by tooling that expects no business routes.
 """
 
+import asyncio
+import logging
+import os
+import sys
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -28,8 +32,10 @@ from app.routers.media import router as media_router
 from app.routers.pets import router as pet_router
 from app.routers.quota import router as quota_router
 from app.routers.screening import router as screening_router
+from app.routers.studio import router as studio_router
 from app.routers.tasks import router as task_router
 from app.routers.weights import router as weight_router
+from app.services.home_demo import bootstrap as seed_home_demo
 
 load_env()
 
@@ -48,11 +54,40 @@ ROUTERS = (
     weight_router,
     chat_router,
     quota_router,
+    studio_router,
 )
+
+
+log = logging.getLogger('uvicorn.error')  # 借服务器的日志流：默认 root 是 WARNING，INFO 会被吞掉
 
 
 def health():
     return {'status': 'ok'}
+
+
+def _seed_demo_enabled() -> bool:
+    """Local runs seed the demo login on boot; tests and CI never do.
+
+    The demo account bypasses the registration policy (no e-mail, 7-char
+    password) and uploads a fixed clip, so it must stay out of test runs —
+    which build the dev app too.
+    """
+    if os.environ.get('SEED_HOME_DEMO', '1').strip().lower() in {'0', 'false', 'no', 'off'}:
+        return False
+    return 'pytest' not in sys.modules
+
+
+async def _seed_home_demo(settings: Settings) -> None:
+    """Make `test` / `test123` + 小花 + one playable idle clip exist after boot."""
+    if not _seed_demo_enabled():
+        return
+    try:
+        summary = await asyncio.to_thread(seed_home_demo, settings)
+    except Exception as error:  # 本地数据库或对象存储没就绪时，不该拦住 API 启动
+        log.warning('demo seed skipped: %s', error)
+        return
+    log.info('demo ready: %s / %s -> pet %s task %s',
+             summary.identifier, summary.password, summary.pet_id, summary.task_id)
 
 
 def create_app(settings: Settings) -> FastAPI:
@@ -63,6 +98,7 @@ def create_app(settings: Settings) -> FastAPI:
         engine = create_engine(settings.database_url, hide_parameters=True,
                                pool_pre_ping=True, pool_recycle=1800)
         instance.state.engine = engine
+        await _seed_home_demo(settings)
         try:
             yield
         finally:
@@ -91,7 +127,7 @@ def create_app(settings: Settings) -> FastAPI:
         CORSMiddleware,
         allow_origin_regex=r'http://(?:localhost|127\.0\.0\.1):[0-9]+',
         allow_methods=['GET', 'POST', 'PATCH', 'DELETE'],
-        allow_headers=['Authorization', 'Content-Type', 'Idempotency-Key'],
+        allow_headers=['Authorization', 'Content-Type', 'Idempotency-Key', 'X-Studio-Description'],
     )
 
     @instance.exception_handler(APIError)

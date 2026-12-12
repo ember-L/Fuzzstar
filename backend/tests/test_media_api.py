@@ -112,6 +112,21 @@ class MediaAPITests(AuthAPIFixture, TestCase):
                 with patch('app.services.media.MAX_PHOTO_PIXELS', 255):
                     self.assertFalse(valid_photo(image.getvalue(), content_type))
 
+    def test_photo_decoder_accepts_multi_picture_jpeg_but_not_apng(self):
+        # iPhone 相册里的 JPEG 常见为 MPO（主图 + 景深/增益图），首帧才是照片本体。
+        mpo = io.BytesIO()
+        Image.new('RGB', (32, 24), (200, 120, 40)).save(
+            mpo, format='MPO', save_all=True,
+            append_images=[Image.new('RGB', (32, 24), (10, 10, 10))],
+        )
+        self.assertTrue(valid_photo(mpo.getvalue(), 'image/jpeg'))
+        apng = io.BytesIO()
+        Image.new('RGB', (32, 24)).save(
+            apng, format='PNG', save_all=True,
+            append_images=[Image.new('RGB', (32, 24), (0, 0, 0))],
+        )
+        self.assertFalse(valid_photo(apng.getvalue(), 'image/png'))
+
     def test_another_account_cannot_complete_even_with_the_id(self):
         storage = self.configure_storage()
         signed = self.presign().raise_for_status().json()

@@ -91,7 +91,9 @@ docker compose down -v                             # 停止并删除数据库数
 | `worker` | arq 长任务 worker | 不暴露 |
 | `mail-worker` | 邮件投递，`mail` profile | 不暴露 |
 
-首次使用还需在 `backend/.env` 中配置协议版本与链接（`PRIVACY_*`、`TERMS_*`），否则协议 / consent 接口会返回 503；媒体上传需配置 `MEDIA_S3_*`，否则返回 503。Compose 不会启动 MinIO，请使用外部 S3 兼容私有桶。
+首次使用需在 `backend/.env` 配置协议版本与链接（`PRIVACY_*`、`TERMS_*`），否则协议 / consent 接口会返回 503。App 内置弹窗正文为 `mobile/src/features/account/policies.ts` 的 `p1-draft1` / `t1-draft1`；升级联调环境时同步 `.env.example` 的版本并重启后端，原 `p1` / `t1` 的同意记录不适用。App 不跳转协议链接，但后端仍要求配置两个 HTTPS 链接；示例地址只能用于联调。发布新正文时同步发布 App 与后端版本，不要覆盖已签署版本。内测稿发布前须补齐运营主体、隐私联系方式及实际供应商留存信息并审核。
+
+媒体上传需配置 `MEDIA_S3_*`，否则返回 503。Compose 不会启动 MinIO，请使用外部 S3 兼容私有桶。
 
 ## 💻 本地开发（不使用 Docker）
 
@@ -152,6 +154,14 @@ npm run web        # 浏览器调试
 开发模式未设置 `EXPO_PUBLIC_API_URL` 时，应用会自动使用当前 Web 页面主机或 Expo Metro 主机的 `8000` 端口；仍推荐显式设置，尤其是真机调试或后端改端口。
 
 真机调试需让后端监听局域网：`uvicorn app.main:create_dev_app --factory --host 0.0.0.0 --port 8000`，并把 `EXPO_PUBLIC_API_URL` 改成电脑的局域网地址；发布版只接受 HTTPS。修改环境变量后需完全重启 Expo（`npx expo start -c`），仅在 App 内刷新不会让 Metro 重新注入。
+
+### 🎬 App 动作工作台联调
+
+1. 按 [工作台启动说明](wan-video-studio/README.md) 配置模型和百炼 Key，在工作台的 `.env` 中额外设置一个随机的 `WAN_STUDIO_PASSWORD`，再在 `wan-video-studio/` 运行 `./.venv/bin/python app.py`。默认只监听本机 `127.0.0.1:5050`。
+2. 在 `backend/.env` 设置 `WAN_STUDIO_URL=http://127.0.0.1:5050` 和相同的 `WAN_STUDIO_PASSWORD`，重启绒星 API。这个地址是从 **API 进程**访问的，不是手机访问的；API 在容器或不同主机时，必须使用该进程可达的私有 HTTPS 服务地址，不能照抄 `127.0.0.1`。
+3. 在 App 登录并确认协议，从「我的 → 打开动作工作台」或首页入口进入。不必先建猫咪档案，也不需要第二次登录。依次选图、生成和确认形象、选动作、播放／导出视频。
+
+原照片不落盘，生成的形象和视频仍保存在工作台，使用其留存策略，不进入绒星现有分身或账号注销清理流程；带真实用户上线前应先接入注销联动清理，并在隐私政策中说明向百炼发送照片。App 只保留最近一次形象和视频任务的进度，不是作品库。图像和视频的生成提交共用独立的 `QUOTA_STUDIO` 限额，默认每账号每天 6 次；提交超时也可能已被百炼计费，不会自动重提。不要将 Flask 开发服务器暴露到公网。
 
 ## 📱 Expo 打包与发布
 
@@ -325,6 +335,6 @@ node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.mjs
 
 - 本地入口按来源 IP 做数据库限流，适用于开发与内测，不是生产级分布式防滥用方案。
 - 健康初筛、健康分与红线分流是纯规则判定；AI 只生成建议文案，不参与分级。
-- 训练数据授权默认关闭；注销为 15 天冷静期后物理清除，审计日志匿名保留。
+- 训练数据授权默认关闭；注销满 15 天后由清理任务删除主服务业务数据及纳入清理的媒体，AI 用量审计去除账号及任务关联；独立工作台生成文件不在此清理范围内。
 - 支付未接入，`plans` / `entitlements` 仅作代码目录与权益预留。
 - 真实 DashScope / SMTP / S3、生产 HTTPS、真机通知与压测仍待外部验收，详见 [运维 Runbook](docs/operations.md)。

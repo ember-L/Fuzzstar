@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { uploadMedia, MediaUploadError } from '../src/lib/photo-upload.ts';
+import { uploadMedia, MediaUploadError } from '../src/core/api/photo-upload.ts';
 
 const ticket = { media_id: 'a'.repeat(32), upload: { url: 'https://storage.example/upload', fields: { key: 'k', policy: 'p' } } };
 

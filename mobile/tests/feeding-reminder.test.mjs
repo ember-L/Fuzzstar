@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULT_FEEDING_SETTINGS, MAX_FEEDING_TIMES, buildFeedingReminders, feedingIdentifier,
-         isFeedingIdentifier, isValidTime, normalizeSettings, parseSettings } from '../src/lib/feeding-reminder.ts';
+         isFeedingIdentifier, isValidTime, normalizeSettings, parseSettings } from '../src/features/reminders/feeding-reminder.ts';
 
 test('isValidTime accepts 24h HH:MM only', () => {
   assert.ok(isValidTime('08:00'));

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { adviceNotice, shouldPollAdvice } from '../src/lib/screening-advice.ts';
+import { adviceNotice, shouldPollAdvice } from '../src/features/health/screening-advice.ts';
 
 const ready = { status: 'ready', source: 'llm', text: '建议文本', tips: ['t1'] };
 const pending = { status: 'pending', source: null, text: null, tips: null };

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { POLL_INTERVAL_MS, TASK_TIMEOUTS_MS, pollTask } from '../src/lib/task-poller.ts';
-import { ApiError } from '../src/lib/session.ts';
+import { POLL_INTERVAL_MS, TASK_TIMEOUTS_MS, pollTask } from '../src/core/tasks/task-poller.ts';
+import { ApiError } from '../src/core/api/session.ts';
 
 const taskId = 'b'.repeat(32);
 

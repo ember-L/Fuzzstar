@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { pickIdleSource } from '../src/lib/avatar.ts';
+import { pickIdleSource } from '../src/features/avatar/avatar.ts';
 
 const placeholder = { version: 'v1', body_type: 'standard', clips: { idle: 'https://api.test/api/v1/avatar/placeholders/v1/standard/idle.mp4' } };
 

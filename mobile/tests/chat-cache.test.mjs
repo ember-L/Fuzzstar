@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mergeMessages } from '../src/lib/chat-cache.ts';
+import { mergeMessages } from '../src/core/offline/chat-cache.ts';
 
 function msg(id, overrides = {}) {
   return { id, role: 'user', kind: 'text', content: 'hi', createdAt: 1000, pending: false, ...overrides };

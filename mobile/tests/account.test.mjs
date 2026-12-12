@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DELETION_CONFIRM_LABEL, DELETION_NOTICE, TRAINING_NOTICE, entitlementSummary, trainingConsentBody } from '../src/lib/account.ts';
+import { DELETION_CONFIRM_LABEL, DELETION_NOTICE, TRAINING_NOTICE, entitlementSummary, trainingConsentBody } from '../src/features/account/account.ts';
 
-test('deletion notice states freeze, 15 days and physical purge', () => {
+test('deletion notice states freeze, 15 days, purge scope and the Studio exception', () => {
   for (const fragment of ['冻结', '15 天', '物理清除', '无法恢复']) assert.ok(DELETION_NOTICE.includes(fragment));
+  assert.match(DELETION_NOTICE, /动作工作台.*不随.*注销.*清理/);
   assert.ok(DELETION_CONFIRM_LABEL.includes('确认注销'));
 });
 

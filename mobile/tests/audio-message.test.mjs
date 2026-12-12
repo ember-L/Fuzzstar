@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import {
   AUDIO_FOOTER, AUDIO_MAX_SECONDS, AUDIO_MIN_SECONDS, confidenceText, emotionLabel,
   recordingContentType, validateDuration,
-} from '../src/lib/audio-message.ts';
+} from '../src/features/chat/audio-message.ts';
 
 test('validateDuration enforces 1–60 seconds', () => {
   assert.deepEqual(validateDuration(1), { ok: true, value: 1 });

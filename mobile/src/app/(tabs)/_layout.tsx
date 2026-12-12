@@ -2,8 +2,8 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Tabs } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors } from '../../theme';
-import { Icon, type IconName } from '../../components/ui/Icon';
+import { colors } from '../../shared/ui/theme';
+import { Icon, type IconName } from '../../shared/ui/Icon';
 
 const TAB_ICONS: Record<string, IconName> = { index: 'home', health: 'health', chat: 'chat', profile: 'user' };
 
@@ -79,6 +79,6 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', backgroundColor: colors.background, paddingTop: 12 },
-  item: { flex: 1, alignItems: 'center', gap: 6 },
-  label: { fontSize: 11 },
+  item: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', gap: 6 },
+  label: { fontSize: 11, lineHeight: 16 },
 });

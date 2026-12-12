@@ -24,6 +24,9 @@
 | [architecture.md](architecture.md) | 系统架构、后端目录、数据模型、API、部署 | 模块边界或接口变化 |
 | [design.md](design.md) | 设计令牌、组件、状态卡与动效规范 | 视觉规范变化 |
 | [features.md](features.md) | 当前功能行为、可选服务联调、本地 API 范围 | 功能交付/接口变化 |
+| [cat-vocalization-training.md](cat-vocalization-training.md) | 猫叫情境分类的数据、模型、训练与接入条件 | 数据、训练方案或评估标准变化 |
+| [home-demo.md](home-demo.md) | 首页 2.5D 测试片、test 演示账号与协作者联调步骤 | 演示素材或种子机制变化 |
+| [superpowers/specs/2026-12-12-首页2.5D宠物舞台-design.md](superpowers/specs/2026-12-12-首页2.5D宠物舞台-design.md) | 首页 2.5D 舞台与九动作联动设计（决策记录） | 舞台/动作轴设计变化 |
 | [operations.md](operations.md) | 环境变量、日志与脱敏、迁移/备份、告警、回归矩阵 | 运维流程变化 |
 | [collaboration.md](collaboration.md) | 分支、提交、合并门禁、发布与管理员验收步骤 | 协作方式或流程变化 |
 | [plans/](plans/) | 历史任务拆分与执行记录（按日期归档） | 只追加，不回填 |

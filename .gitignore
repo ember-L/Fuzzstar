@@ -9,3 +9,4 @@ backend/*.db
 backend/.env
 .env
 .impeccable/
+output/

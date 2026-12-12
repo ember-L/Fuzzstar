@@ -1,6 +1,6 @@
 {
-  "version": "v1",
-  "art": "programmatic-placeholder-v1",
+  "version": "v2",
+  "art": "programmatic-placeholder-v2",
   "spec": {
     "width": 1280,
     "height": 720,
@@ -21,6 +21,8 @@
     "sad",
     "sick",
     "crouch",
+    "sleep",
+    "groom",
     "look_left",
     "look_right"
   ],
@@ -50,6 +52,16 @@
         "file": "slim/crouch.mp4",
         "bytes": 19334,
         "sha256": "158a902c6bcab0d2f62276150fa4a161b651ed66049389f730a7c316424b6ab8"
+      },
+      "sleep": {
+        "file": "slim/sleep.mp4",
+        "bytes": 22025,
+        "sha256": "2c5549a6a4f627cf2d3435e4ee42a91f476649aa6984455ae41df24afb3ce7d6"
+      },
+      "groom": {
+        "file": "slim/groom.mp4",
+        "bytes": 24122,
+        "sha256": "fe7f0355890e0704fef21ca518d9f0ad0635a6d15ae52d9c4828c0c38d8eb0f5"
       },
       "look_left": {
         "file": "slim/look_left.mp4",
@@ -88,6 +100,16 @@
         "bytes": 22760,
         "sha256": "775d36ba7b9fb7174e9c8610dec63d7126a863b2b618bdcac8b69b7e0d6118da"
       },
+      "sleep": {
+        "file": "standard/sleep.mp4",
+        "bytes": 25636,
+        "sha256": "d11a848f2f4e4a4c8104b9bf986dcb3ced6bf4ac8590cd5dc536fa61ea85a533"
+      },
+      "groom": {
+        "file": "standard/groom.mp4",
+        "bytes": 28248,
+        "sha256": "6ec2764d3983724d0cfd1c39e73d49fd9861d38eb57d3ca9b039c612cdd3b2af"
+      },
       "look_left": {
         "file": "standard/look_left.mp4",
         "bytes": 20474,
@@ -124,6 +146,16 @@
         "file": "chubby/crouch.mp4",
         "bytes": 27858,
         "sha256": "c1ff66477cf642b7535e68e300fe804c827e0047a085316a05290439eead15bd"
+      },
+      "sleep": {
+        "file": "chubby/sleep.mp4",
+        "bytes": 31140,
+        "sha256": "02e40d08ca504074c70ac9f57924260a6406e4c12cb3a02191acc807cf189500"
+      },
+      "groom": {
+        "file": "chubby/groom.mp4",
+        "bytes": 34643,
+        "sha256": "da7b88d0e81f2606cd767a673f0dcce91326806c2f9b87cb4f8c9747597e7724"
       },
       "look_left": {
         "file": "chubby/look_left.mp4",

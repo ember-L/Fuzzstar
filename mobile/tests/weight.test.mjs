@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseWeight, BACKDATE_OPTIONS, measuredAtFor, weightTimeline, alertText, trendRange, SCREENING_SUGGESTION } from '../src/lib/weight.ts';
+import { parseWeight, BACKDATE_OPTIONS, measuredAtFor, weightTimeline, alertText, trendRange, SCREENING_SUGGESTION } from '../src/features/weight/weight.ts';
 
 test('parseWeight accepts 0.1 to 30 with two decimals', () => {
   assert.deepEqual(parseWeight('4.25'), { ok: true, value: 4.25 });

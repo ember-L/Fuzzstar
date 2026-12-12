@@ -1,7 +1,7 @@
 // T07 动作映射客户端：版本比对更新（AC-04-4 免发版）、离线回退缓存。
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadActionMap } from '../src/lib/action-map-client.ts';
+import { loadActionMap } from '../src/features/avatar/action-map-client.ts';
 
 const MAP = { version: 'am-1', actions: ['idle'], priority: ['health', 'idle'], rules: [] };
 const MAP2 = { ...MAP, version: 'am-2' };

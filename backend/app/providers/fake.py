@@ -21,7 +21,8 @@ class FakeVideoProvider:
         self.fail_actions = set(fail_actions)
         self.calls = []
 
-    async def image_to_video(self, image: bytes, prompt: str, *, image_url=None) -> GeneratedAsset:
+    async def image_to_video(self, image: bytes, prompt: str, *, image_url=None,
+                             negative_prompt=None) -> GeneratedAsset:
         self.calls.append(prompt)
         if any(action in prompt for action in self.fail_actions):
             raise RuntimeError(f'fake provider failure for {prompt}')

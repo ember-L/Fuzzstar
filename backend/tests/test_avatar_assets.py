@@ -11,7 +11,7 @@ from app.services.identity import create_email_account, verify_email
 from app.models import MediaUpload
 from test_auth_api import AuthAPIFixture
 
-ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right')
+ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'sleep', 'groom', 'look_left', 'look_right')
 
 
 class AvatarAssetsTests(AuthAPIFixture, unittest.TestCase):
@@ -69,12 +69,12 @@ class AvatarAssetsTests(AuthAPIFixture, unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers['cache-control'], 'no-store')
         body = response.json()
-        self.assertEqual(body['version'], 'v1')
+        self.assertEqual(body['version'], 'v2')
         self.assertEqual(set(body['groups']), {'slim', 'standard', 'chubby'})
         for group in body['groups'].values():
             self.assertEqual(set(group), set(ACTIONS))
             for url in group.values():
-                self.assertTrue(url.startswith('http://testserver/api/v1/avatar/placeholders/v1/'))
+                self.assertTrue(url.startswith('http://testserver/api/v1/avatar/placeholders/v2/'))
 
     def test_placeholder_manifest_unavailable(self):
         self.client.app.state.placeholder_library = None
@@ -94,10 +94,10 @@ class AvatarAssetsTests(AuthAPIFixture, unittest.TestCase):
         self.assertEqual(hashlib.sha256(response.content).hexdigest(), expected)
 
     def test_clip_whitelist_404(self):
-        for path in ('/api/v1/avatar/placeholders/v1/standard/jump.mp4',
+        for path in ('/api/v1/avatar/placeholders/v2/standard/jump.mp4',
                      '/api/v1/avatar/placeholders/v9/standard/idle.mp4',
-                     '/api/v1/avatar/placeholders/v1/fat/idle.mp4',
-                     '/api/v1/avatar/placeholders/v1/standard/idle.txt'):
+                     '/api/v1/avatar/placeholders/v2/fat/idle.mp4',
+                     '/api/v1/avatar/placeholders/v2/standard/idle.txt'):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 404, path)
 
@@ -105,10 +105,10 @@ class AvatarAssetsTests(AuthAPIFixture, unittest.TestCase):
         response = self.submit(self.pet_id, self.make_media(self.pet_id))
         self.assertEqual(response.status_code, 202)
         placeholder = response.json()['placeholder_manifest']
-        self.assertEqual(placeholder['version'], 'v1')
+        self.assertEqual(placeholder['version'], 'v2')
         self.assertEqual(placeholder['body_type'], 'standard')
         self.assertEqual(set(placeholder['clips']), set(ACTIONS))
-        self.assertIn('/v1/standard/idle.mp4', placeholder['clips']['idle'])
+        self.assertIn('/v2/standard/idle.mp4', placeholder['clips']['idle'])
 
     def test_submit_uses_pet_body_type(self):
         pet_id = self.client.post('/api/v1/pets', headers=self.headers, json={'name': '胖胖', 'body_type': 'chubby'}).json()['id']
@@ -116,7 +116,7 @@ class AvatarAssetsTests(AuthAPIFixture, unittest.TestCase):
         self.assertEqual(response.status_code, 202)
         placeholder = response.json()['placeholder_manifest']
         self.assertEqual(placeholder['body_type'], 'chubby')
-        self.assertIn('/v1/chubby/happy.mp4', placeholder['clips']['happy'])
+        self.assertIn('/v2/chubby/happy.mp4', placeholder['clips']['happy'])
 
     def test_submit_without_library_503(self):
         self.client.app.state.placeholder_library = None

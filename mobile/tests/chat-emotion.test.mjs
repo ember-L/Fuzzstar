@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createEmotionBus, emotionBus } from '../src/lib/chat-emotion.ts';
+import { createEmotionBus, emotionBus } from '../src/features/chat/chat-emotion.ts';
 
 test('publish assigns increasing ids and carries petId', () => {
   const bus = createEmotionBus();

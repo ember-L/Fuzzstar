@@ -6,7 +6,7 @@ from typing import Optional
 
 import yaml
 
-ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'look_left', 'look_right')
+ACTIONS = ('idle', 'happy', 'sad', 'sick', 'crouch', 'sleep', 'groom', 'look_left', 'look_right')
 
 
 def load_action_map(directory: Path) -> Optional[dict]:
@@ -21,7 +21,7 @@ def load_action_map(directory: Path) -> Optional[dict]:
         raise RuntimeError('action map version must be a non-empty string of at most 32 characters')
     actions = data.get('actions')
     if not isinstance(actions, list) or set(actions) != set(ACTIONS):
-        raise RuntimeError('action map must declare exactly the seven supported actions')
+        raise RuntimeError('action map must declare exactly the nine supported actions')
     priority = data.get('priority')
     if not isinstance(priority, list) or not priority or not all(isinstance(item, str) for item in priority):
         raise RuntimeError('action map priority must be a non-empty list of sources')
@@ -35,4 +35,10 @@ def load_action_map(directory: Path) -> Optional[dict]:
         values = action if isinstance(action, list) else [action]
         if not values or not all(isinstance(value, str) and value in ACTIONS for value in values):
             raise RuntimeError('rule actions must be supported action names')
+        if 'one_shot' in rule and not isinstance(rule['one_shot'], bool):
+            raise RuntimeError('rule one_shot must be a boolean when present')
+        if 'chance' in rule and not (isinstance(rule['chance'], (int, float)) and 0 < rule['chance'] <= 1):
+            raise RuntimeError('rule chance must be a number in (0, 1]')
+        if 'cooldown_s' in rule and not (isinstance(rule['cooldown_s'], (int, float)) and rule['cooldown_s'] >= 0):
+            raise RuntimeError('rule cooldown_s must be a non-negative number')
     return data
