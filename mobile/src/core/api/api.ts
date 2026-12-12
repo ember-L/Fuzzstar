@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { ApiError, createSessionClient } from './session';
 
 // 开发环境允许零配置：Web 用当前页面主机，Expo Go/模拟器用 Metro 主机。
+// 优先级：mobile/.env 中的 EXPO_PUBLIC_API_URL > 自动探测（模板见 mobile/.env.example）。
 // 生产环境仍必须显式提供 EXPO_PUBLIC_API_URL，并强制 HTTPS。
 function developmentUrl(): string | undefined {
   if (!__DEV__) return undefined;

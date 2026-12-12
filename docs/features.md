@@ -104,11 +104,11 @@ API 启动时加载占位库（可用 `PLACEHOLDER_DIR` 覆盖路径）与动作
 
 ```sh
 npm install
-export EXPO_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1
+cp .env.example .env     # 按需修改 EXPO_PUBLIC_API_URL
 npm run web
 ```
 
-若首页提示未连接服务，先访问上方的健康检查，再确认 Expo 使用带 `/api/v1` 的业务 API 地址。也可以把 `EXPO_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` 写入本地的 `mobile/.env.local`，然后完全停止并重启 Expo；仅在 App 中刷新不会给已经启动的 Metro 补上地址。已有档案时请使用原来的后端数据库，不要新建一个空库来替换。
+移动端变量统一由 `mobile/.env` 管理（模板 `mobile/.env.example`，`.env` 被 git 忽略），Expo 启动时自动加载 `EXPO_PUBLIC_` 前缀变量。若首页提示未连接服务，先访问上方的健康检查，再确认 `EXPO_PUBLIC_API_URL` 带 `/api/v1` 后缀；改完要完全停止并重启 Expo（`npx expo start -c`），仅在 App 中刷新不会给已经启动的 Metro 补上地址。已有档案时请使用原来的后端数据库，不要新建一个空库来替换。
 
 Expo 开发工具也可用 `npm start` 启动。`127.0.0.1` 示例用于同机网页；真机需要可达的开发 API 地址，发布版只接受 HTTPS。原生端通过 SecureStore 保存刷新令牌；网页仅在内存保留会话，刷新页面需重新登录。「在此设备退出登录」仅清理本机令牌，不吊销服务端会话。
 

@@ -24,7 +24,7 @@
 | `SEED_HOME_DEMO_VIDEO` | 覆盖演示视频路径（相对仓库根目录），默认 `docs/assets/home-demo-idle.mp4`；内容变化会按 sha256 重传并换版本 |
 
 测试专用（勿用于业务库）：`MEDIA_S3_SMOKE=1`、`REDIS_TEST_URL`、`E2E_SMOKE=1`、`TASK_TEST_DATABASE_URL`。
-移动端：`EXPO_PUBLIC_API_URL`（发布版只接受 HTTPS）。
+移动端：变量写在 `mobile/.env`（模板 `mobile/.env.example`，`.env` 被 git 忽略），Expo 启动时自动加载 `EXPO_PUBLIC_` 前缀变量。目前只有 `EXPO_PUBLIC_API_URL`（必须带 `/api/v1`，发布版只接受 HTTPS）；构建期内联，改动后需 `npx expo start -c`。EAS 打包用 `eas.json` 的 `env` 或 EAS Secrets 注入，`.env` 不会随仓库上传。
 
 ### 本地媒体存储（开发）
 

@@ -133,7 +133,7 @@ gh pr checkout 42        # 或 git fetch origin pull/42/head:review/pr-42
 cp backend/.env.example backend/.env
 cd backend && python -m alembic upgrade head
 uvicorn app.main:create_dev_app --factory --host 127.0.0.1 --port 8000
-cd ../mobile && npm ci && EXPO_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1 npm start
+cd ../mobile && npm ci && cp .env.example .env && npm start
 
 # 看差异（三点，排除 main 的新提交）
 git diff main...HEAD --stat

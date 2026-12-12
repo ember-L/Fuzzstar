@@ -146,14 +146,14 @@ python -m scripts.seed_demo --email demo@example.com --password 'Demo123456'
 ```sh
 cd mobile
 npm install
-export EXPO_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1  # 可选；开发模式会自动探测
+cp .env.example .env                              # 首次：按需修改 EXPO_PUBLIC_API_URL
 npm start          # 扫码用 Expo Go，或按 i / a 打开模拟器
 npm run web        # 浏览器调试
 ```
 
-开发模式未设置 `EXPO_PUBLIC_API_URL` 时，应用会自动使用当前 Web 页面主机或 Expo Metro 主机的 `8000` 端口；仍推荐显式设置，尤其是真机调试或后端改端口。
+移动端的变量统一写在 `mobile/.env`（模板 `mobile/.env.example`，已被 git 忽略），Expo 启动时会自动加载其中的 `EXPO_PUBLIC_` 前缀变量；不再需要在每条命令前 `export`。未设置 `EXPO_PUBLIC_API_URL` 时，应用会自动使用当前 Web 页面主机或 Expo Metro 主机的 `8000` 端口。
 
-真机调试需让后端监听局域网：`uvicorn app.main:create_dev_app --factory --host 0.0.0.0 --port 8000`，并把 `EXPO_PUBLIC_API_URL` 改成电脑的局域网地址；发布版只接受 HTTPS。修改环境变量后需完全重启 Expo（`npx expo start -c`），仅在 App 内刷新不会让 Metro 重新注入。
+真机调试需让后端监听局域网：`uvicorn app.main:create_dev_app --factory --host 0.0.0.0 --port 8000`，并把 `mobile/.env` 里的 `EXPO_PUBLIC_API_URL` 改成电脑的局域网地址；发布版只接受 HTTPS。`EXPO_PUBLIC_*` 在构建期内联，改完必须完全重启 Expo（`npx expo start -c`），仅在 App 内刷新不会让 Metro 重新注入；EAS 打包用 `eas.json` 的 `env` 或 EAS Secrets 注入，不要提交 `.env`。
 
 ### 🎬 App 动作工作台联调
 
